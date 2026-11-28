@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-SATUAN_SUHU = ["Celcius", "Fahrenheit", "Kelvin", "Reamur"]  # Array pilihan satuan
+SATUAN_SUHU = ["Celcius", "Fahrenheit", "Kelvin", "Reamur"] 
 MAX_RIWAYAT = 5 
 
 riwayat_queue = []  
@@ -9,7 +9,6 @@ undo_stack = []
 
 
 def konversi_ke_celcius(nilai, satuan_asal):
-    """Mengubah semua satuan suhu ke Celcius terlebih dahulu sebagai patokan."""
     if satuan_asal == "Celcius":
         return nilai
     elif satuan_asal == "Fahrenheit":
@@ -21,7 +20,6 @@ def konversi_ke_celcius(nilai, satuan_asal):
 
 
 def konversi_dari_celcius(nilai_c, satuan_tujuan):
-    """Mengubah suhu dari Celcius ke satuan tujuan yang dipilih."""
     if satuan_tujuan == "Celcius":
         return nilai_c
     elif satuan_tujuan == "Fahrenheit":
@@ -33,27 +31,25 @@ def konversi_dari_celcius(nilai_c, satuan_tujuan):
 
 
 def tentukan_kategori(nilai_c):
-    """Menentukan status kondisi suhu berdasarkan skala Celcius."""
     if nilai_c < 20:
-        return "Dingin", "#2563EB"      # Biru
-    elif 20 <= nilai_c <= 30:
-        return "Normal", "#16A34A"      # Hijau
+        return "Dingin", "#2563EB"      
+    elif 20 <= nilai_c <= 33:
+        return "Normal", "#16A34A"      
     else:
-        return "Panas", "#DC2626"       # Merah
+        return "Panas", "#DC2626"       
 
 
 def proses_konversi():
-    """Fungsi utama saat tombol Konversi ditekan."""
     input_teks = entry_suhu.get().strip()
 
     if input_teks == "":
-        messagebox.showwarning("Peringatan", "Masukkan angka suhu terlebih dahulu!")
+        messagebox.showwarning("Masukkan angka suhu terlebih dahulu")
         return
 
     try:
         nilai_awal = float(input_teks)
     except ValueError:
-        messagebox.showerror("Error", "Input harus berupa angka (gunakan titik untuk desimal)!")
+        messagebox.showerror("Error", "Input harus berupa angka (gunakan titik untuk desimal)")
         return
 
     asal = combo_asal.get()
@@ -79,9 +75,8 @@ def proses_konversi():
 
 
 def undo_riwayat():
-    """Menghapus catatan terakhir menggunakan prinsip LIFO (Stack)."""
     if len(undo_stack) == 0:
-        messagebox.showinfo("Info", "Tidak ada riwayat yang bisa di-Undo.")
+        messagebox.showinfo("Tidak ada riwayat yang bisa di-Undo.")
         return
 
     data_dihapus = undo_stack.pop()
@@ -90,12 +85,11 @@ def undo_riwayat():
         riwayat_queue.remove(data_dihapus)
 
     label_hasil.config(text="-", fg="#1E293B")
-    label_status.config(text="Catatan terakhir berhasil dibatalkan (Undo)", fg="#64748B")
+    label_status.config(text="Catatan terakhir berhasil di-Undo)", fg="#64748B")
     perbarui_tampilan_riwayat()
 
 
 def perbarui_tampilan_riwayat():
-    """Menampilkan isi Queue ke kotak riwayat menggunakan perulangan."""
     listbox_riwayat.delete(0, tk.END)
 
     for nomor, item in enumerate(riwayat_queue, start=1):
@@ -103,7 +97,6 @@ def perbarui_tampilan_riwayat():
 
 
 def reset_semua():
-    """Mengosongkan seluruh input, Stack, dan Queue."""
     entry_suhu.delete(0, tk.END)
     undo_stack.clear()
     riwayat_queue.clear()
@@ -113,9 +106,9 @@ def reset_semua():
 
 
 root = tk.Tk()
-root.title("ThermoLog - Konverter & Pencatat Suhu")
+root.title("ThermoLog: Konverter & Pencatat Suhu")
 root.geometry("460x500")
-root.resizable(False, False)
+root.resizable(True, True)
 root.configure(bg="#F8FAFC")
 
 frame_header = tk.Frame(root, bg="#1E3A8A", pady=14)
@@ -137,12 +130,12 @@ tk.Label(frame_input, text="Masukkan Nilai Suhu:", font=("Segoe UI", 10, "bold")
 entry_suhu = tk.Entry(frame_input, font=("Segoe UI", 11), width=22, bd=2, relief="groove")
 entry_suhu.grid(row=0, column=1, pady=5, padx=(10, 0))
 
-tk.Label(frame_input, text="Dari Satuan:", font=("Segoe UI", 10), bg="#F8FAFC").grid(row=1, column=0, sticky="w", pady=5)
+tk.Label(frame_input, text="Dari:", font=("Segoe UI", 10), bg="#F8FAFC").grid(row=1, column=0, sticky="w", pady=5)
 combo_asal = ttk.Combobox(frame_input, values=SATUAN_SUHU, state="readonly", width=20, font=("Segoe UI", 10))
 combo_asal.current(0)  
 combo_asal.grid(row=1, column=1, pady=5, padx=(10, 0))
 
-tk.Label(frame_input, text="Ke Satuan:", font=("Segoe UI", 10), bg="#F8FAFC").grid(row=2, column=0, sticky="w", pady=5)
+tk.Label(frame_input, text="Ke:", font=("Segoe UI", 10), bg="#F8FAFC").grid(row=2, column=0, sticky="w", pady=5)
 combo_tujuan = ttk.Combobox(frame_input, values=SATUAN_SUHU, state="readonly", width=20, font=("Segoe UI", 10))
 combo_tujuan.current(1)  
 combo_tujuan.grid(row=2, column=1, pady=5, padx=(10, 0))
@@ -157,7 +150,7 @@ btn_konversi = tk.Button(
 btn_konversi.grid(row=0, column=0, padx=5)
 
 btn_undo = tk.Button(
-    frame_tombol, text="Undo (Stack)", font=("Segoe UI", 10),
+    frame_tombol, text="Undo", font=("Segoe UI", 10),
     bg="#F59E0B", fg="white", width=11, cursor="hand2", command=undo_riwayat
 )
 btn_undo.grid(row=0, column=1, padx=5)
@@ -180,7 +173,7 @@ frame_riwayat = tk.Frame(root, bg="#F8FAFC", padx=25, pady=5)
 frame_riwayat.pack(fill="both", expand=True)
 
 tk.Label(
-    frame_riwayat, text="Riwayat Pengukuran Terbaru (Queue - Maks 5 Data):",
+    frame_riwayat, text="Riwayat Pengukuran:",
     font=("Segoe UI", 9, "bold"), bg="#F8FAFC", fg="#334155"
 ).pack(anchor="w")
 
