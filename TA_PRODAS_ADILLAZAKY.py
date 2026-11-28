@@ -2,18 +2,14 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 SATUAN_SUHU = ["Celcius", "Fahrenheit", "Kelvin", "Reamur"]  # Array pilihan satuan
-MAX_RIWAYAT = 5  # Batas maksimal antrean (Queue)
+MAX_RIWAYAT = 5 
 
-riwayat_queue = []  # Struktur data Queue (FIFO) untuk menampilkan 5 riwayat terbaru
-undo_stack = []     # Struktur data Stack (LIFO) untuk fitur Undo (batal input terakhir)
+riwayat_queue = []  
+undo_stack = []    
 
 
-# ==========================================
-# MODUL 4: FUNCTION DAN METHOD
-# ==========================================
 def konversi_ke_celcius(nilai, satuan_asal):
     """Mengubah semua satuan suhu ke Celcius terlebih dahulu sebagai patokan."""
-    # MODUL 2: PENGKONDISIAN
     if satuan_asal == "Celcius":
         return nilai
     elif satuan_asal == "Fahrenheit":
@@ -50,7 +46,6 @@ def proses_konversi():
     """Fungsi utama saat tombol Konversi ditekan."""
     input_teks = entry_suhu.get().strip()
 
-    # Validasi input kosong atau bukan angka
     if input_teks == "":
         messagebox.showwarning("Peringatan", "Masukkan angka suhu terlebih dahulu!")
         return
@@ -64,28 +59,21 @@ def proses_konversi():
     asal = combo_asal.get()
     tujuan = combo_tujuan.get()
 
-    # Hitung konversi
     suhu_celcius = konversi_ke_celcius(nilai_awal, asal)
     hasil_akhir = konversi_dari_celcius(suhu_celcius, tujuan)
     kategori, warna = tentukan_kategori(suhu_celcius)
 
-    # Tampilkan hasil ke layar GUI
     teks_hasil = f"{hasil_akhir:.2f} °{tujuan[0]}"
     label_hasil.config(text=teks_hasil, fg=warna)
     label_status.config(text=f"Kategori Suhu: {kategori}", fg=warna)
 
-    # ==========================================
-    # MODUL 5: STRUKTUR DATA STACK DAN QUEUE
-    # ==========================================
     catatan = f"{nilai_awal:.2f} {asal}  ➔  {hasil_akhir:.2f} {tujuan}  [{kategori}]"
 
-    # 1. Operasi STACK (Push): Simpan ke tumpukan Undo
     undo_stack.append(catatan)
 
-    # 2. Operasi QUEUE (Enqueue & Dequeue): Maksimal 5 riwayat terbaru
     if len(riwayat_queue) >= MAX_RIWAYAT:
-        riwayat_queue.pop(0)  # Dequeue: Hapus data paling lama (indeks ke-0)
-    riwayat_queue.append(catatan)  # Enqueue: Tambah data baru di belakang
+        riwayat_queue.pop(0)  
+    riwayat_queue.append(catatan)  
 
     perbarui_tampilan_riwayat()
 
@@ -96,10 +84,8 @@ def undo_riwayat():
         messagebox.showinfo("Info", "Tidak ada riwayat yang bisa di-Undo.")
         return
 
-    # Operasi STACK (Pop): Ambil dan hapus data paling atas/terakhir
     data_dihapus = undo_stack.pop()
 
-    # Sinkronkan penghapusan pada Queue
     if data_dihapus in riwayat_queue:
         riwayat_queue.remove(data_dihapus)
 
@@ -112,7 +98,6 @@ def perbarui_tampilan_riwayat():
     """Menampilkan isi Queue ke kotak riwayat menggunakan perulangan."""
     listbox_riwayat.delete(0, tk.END)
 
-    # MODUL 3: PERULANGAN
     for nomor, item in enumerate(riwayat_queue, start=1):
         listbox_riwayat.insert(tk.END, f"{nomor}. {item}")
 
@@ -127,16 +112,12 @@ def reset_semua():
     label_status.config(text="Kategori Suhu: -", fg="#64748B")
 
 
-# ==========================================
-# MODUL 6: GUI PROGRAMMING (TKINTER)
-# ==========================================
 root = tk.Tk()
 root.title("ThermoLog - Konverter & Pencatat Suhu")
 root.geometry("460x500")
 root.resizable(False, False)
 root.configure(bg="#F8FAFC")
 
-# Header
 frame_header = tk.Frame(root, bg="#1E3A8A", pady=14)
 frame_header.pack(fill="x")
 
@@ -149,7 +130,6 @@ tk.Label(
     font=("Segoe UI", 9), bg="#1E3A8A", fg="#CBD5E1"
 ).pack()
 
-# Frame Input
 frame_input = tk.Frame(root, bg="#F8FAFC", padx=25, pady=15)
 frame_input.pack(fill="x")
 
@@ -159,15 +139,14 @@ entry_suhu.grid(row=0, column=1, pady=5, padx=(10, 0))
 
 tk.Label(frame_input, text="Dari Satuan:", font=("Segoe UI", 10), bg="#F8FAFC").grid(row=1, column=0, sticky="w", pady=5)
 combo_asal = ttk.Combobox(frame_input, values=SATUAN_SUHU, state="readonly", width=20, font=("Segoe UI", 10))
-combo_asal.current(0)  # Default: Celcius
+combo_asal.current(0)  
 combo_asal.grid(row=1, column=1, pady=5, padx=(10, 0))
 
 tk.Label(frame_input, text="Ke Satuan:", font=("Segoe UI", 10), bg="#F8FAFC").grid(row=2, column=0, sticky="w", pady=5)
 combo_tujuan = ttk.Combobox(frame_input, values=SATUAN_SUHU, state="readonly", width=20, font=("Segoe UI", 10))
-combo_tujuan.current(1)  # Default: Fahrenheit
+combo_tujuan.current(1)  
 combo_tujuan.grid(row=2, column=1, pady=5, padx=(10, 0))
 
-# Frame Tombol
 frame_tombol = tk.Frame(root, bg="#F8FAFC", pady=5)
 frame_tombol.pack()
 
@@ -188,8 +167,6 @@ btn_reset = tk.Button(
     bg="#64748B", fg="white", width=9, cursor="hand2", command=reset_semua
 )
 btn_reset.grid(row=0, column=2, padx=5)
-
-# Frame Hasil Konversi
 frame_hasil = tk.Frame(root, bg="white", bd=1, relief="solid", padx=15, pady=10)
 frame_hasil.pack(fill="x", padx=25, pady=10)
 
@@ -199,7 +176,6 @@ label_hasil.pack()
 label_status = tk.Label(frame_hasil, text="Kategori Suhu: -", font=("Segoe UI", 10), bg="white", fg="#64748B")
 label_status.pack()
 
-# Frame Riwayat (Queue)
 frame_riwayat = tk.Frame(root, bg="#F8FAFC", padx=25, pady=5)
 frame_riwayat.pack(fill="both", expand=True)
 
