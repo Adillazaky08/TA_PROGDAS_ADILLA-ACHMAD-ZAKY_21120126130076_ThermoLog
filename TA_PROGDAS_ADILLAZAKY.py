@@ -111,16 +111,15 @@ root.geometry("460x500")
 root.resizable(True, True)
 root.configure(bg="#F8FAFC")
 
-frame_header = tk.Frame(root, bg="#1E3A8A", pady=14)
+frame_header = tk.Frame(root, bg="#0A8E24", pady=14)
 frame_header.pack(fill="x")
-
 tk.Label(
     frame_header, text="THERMOLOG", font=("Segoe UI", 16, "bold"),
-    bg="#1E3A8A", fg="white"
+    bg="#0A8E24", fg="white"
 ).pack()
 tk.Label(
-    frame_header, text="Aplikasi Konverter Suhu & Riwayat Pengukuran",
-    font=("Segoe UI", 9), bg="#1E3A8A", fg="#CBD5E1"
+    frame_header, text="Konverter Suhu & Riwayat Pengukuran",
+    font=("Segoe UI", 9), bg="#0A8E24", fg="#CBD5E1"
 ).pack()
 
 frame_input = tk.Frame(root, bg="#F8FAFC", padx=25, pady=15)
